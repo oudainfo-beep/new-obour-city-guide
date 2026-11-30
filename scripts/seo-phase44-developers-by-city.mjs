@@ -190,7 +190,7 @@ ${list.map((x, i) => devCard(x, i + 1, cityKey)).join("\n")}
 <h2>أسئلة شائعة</h2><div class="faq-block">${faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>
 <p><small>آخر تحديث: ${MODIFIED}. الصور منقولة من المواقع الرسمية للمطورين أو مما نُشر عن المشروعات للتعريف بها، وحقوقها لأصحابها؛ أي مطور يطلب تعديل صورة أو حذفها يُستجاب له. المشروعات التي لم نجد لها صورة منشورة يظهر لها رسم توضيحي من الدليل لا يمثل التصميم الفعلي. لتصحيح أي بيان: <a href="/corrections/">اطلب تصحيحًا</a> · <a href="/methodology/">المنهجية</a> · <a href="/disclosure/">الإفصاح</a>.</small></p>`;
   const main = `<main>${hero}<section class="section"><div class="wrap">${body}</div></section></main>`;
-  return `<!doctype html><html lang="ar" dir="rtl">${head}<body>${chrome.header}${breadcrumb}${main}${chrome.footer}</body></html>`;
+  return `<!doctype html><html lang="ar" dir="rtl">${head}<body>${chrome.header}${breadcrumb}${main}${chrome.footer.replace(/آخر تحديث: [\u0600-\u06FF]+ \d{4}/, "آخر تحديث: نوفمبر 2026")}</body></html>`;
 }
 
 function linkFromIndex() {

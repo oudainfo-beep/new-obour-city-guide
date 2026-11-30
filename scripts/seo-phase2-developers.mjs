@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const clientDir = path.join(root, "client");
 const SITE = "https://obourguide.com";
-const DEFAULT_LASTMOD = "2026-09";
+const DEFAULT_LASTMOD = "2026-11-30";
 
 const report = [];
 const rep = (k, m) => report.push(`[${k}] ${m}`);
@@ -178,7 +178,7 @@ ${cityProjectsBlock(d.slug)}
   const breadcrumb = `<nav class="breadcrumb" aria-label="مسار التنقل"><div class="wrap"><ol><li><a href="${SITE}/">الرئيسية</a></li><li class="sep">›</li><li><a href="/developers/">دليل المطورين</a></li><li class="sep">›</li><li><span aria-current="page">${d.name}</span></li></ol></div></nav>`;
   const main = `<main><section class="page-hero"><div class="grid-bg" aria-hidden="true"></div><div class="wrap hero-layout"><div class="hero-copy-block"><span class="tag">⌖ دليل المطورين</span><h1>${h1}</h1><p>${description}</p></div></div></section><section class="section"><div class="wrap content-grid"><article>${body}</article>${aside}</div></section></main>`;
 
-  return `<!doctype html><html lang="ar" dir="rtl">${head}<body>${chrome.header}${breadcrumb}${main}${chrome.footer}</body></html>`;
+  return `<!doctype html><html lang="ar" dir="rtl">${head}<body>${chrome.header}${breadcrumb}${main}${chrome.footer.replace(/آخر تحديث: [\u0600-\u06FF]+ \d{4}/, "آخر تحديث: نوفمبر 2026")}</body></html>`;
 }
 
 // ---------------------------------------------------------------------------
