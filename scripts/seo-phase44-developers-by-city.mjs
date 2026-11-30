@@ -92,13 +92,13 @@ const CSS = `<style>
 .dc-chips span{font-size:.76rem;background:#eef4f0;color:#123b2f;border-radius:999px;padding:.15rem .55rem}
 .dc-proj p{margin:0;font-size:.9rem}.dc-proj p.am{font-size:.82rem;color:#4a5a52}
 .dc-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-weight:700}
-.dc-also{font-size:.85rem;color:#6b6457;margin-top:.6rem}
+.dc-note{background:#f7f5f0;border-radius:12px;padding:.7rem 1rem;margin:.8rem 0 0;font-size:.9rem}.dc-also{font-size:.85rem;color:#6b6457;margin-top:.6rem}
 @media(max-width:600px){.dc-bars div{grid-template-columns:110px 1fr 30px;font-size:.8rem}.dc-card{padding:1rem}.dc-head{flex-wrap:nowrap;align-items:flex-start}.dc-badge{width:44px;height:44px;font-size:1.2rem}.dc-head h2{font-size:1.15rem}.dc-score b{font-size:1.4rem}.dc-facts{grid-template-columns:1fr 1fr}.dc-facts div{padding:.55rem .7rem;font-size:.85rem}.dc-rank-table{min-width:0!important}.dc-rank-table th:nth-child(3),.dc-rank-table td:nth-child(3){display:none}.dc-stats{grid-template-columns:1fr 1fr}}
 </style>`;
 
 function projectCard(pr) {
   const media = pr.image
-    ? `<figure><img src="${pr.image}" alt="${esc(pr.name)} — ${esc(pr.place)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>${pr.imageKind === "render" ? "تصور معماري — من موقع المطور" : "صورة فعلية — من موقع المطور"}</figcaption></figure>`
+    ? `<figure><img src="${pr.image}" alt="${esc(pr.name)} — ${esc(pr.place)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>${pr.imageKind === "illustration" ? "رسم توضيحي من الدليل" : `${({ render: "تصور معماري", photo: "صورة فعلية", plan: "المخطط العام" })[pr.imageKind] || "صورة"} — ${pr.credit === "web" ? "من المنشور عن المشروع" : "من موقع المطور"}`}</figcaption></figure>`
     : `<figure aria-hidden="true"><div class="ph">${esc(pr.name)}</div></figure>`;
   const chips = (pr.chips || []).length ? `<div class="dc-chips">${pr.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
   return `<article class="dc-proj">${media}<div class="b"><h3>${pr.compound ? `<a href="${pr.compound}">${esc(pr.name)}</a>` : esc(pr.name)}</h3><div class="pl">⌖ ${esc(pr.place)}</div>${pr.status ? `<div class="st">${esc(pr.status)}</div>` : ""}${chips}${pr.amen ? `<p class="am">✦ ${esc(pr.amen)}</p>` : ""}${pr.desc ? `<p>${esc(pr.desc)}</p>` : ""}</div></article>`;
@@ -121,8 +121,8 @@ function devCard({ d, p, projects }, cityRank, cityKey) {
 <p>${esc(p.about)}</p>
 ${facts.length ? `<div class="dc-facts">${facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
 <div class="dc-bars" aria-label="درجات المعايير الخمسة">${bars}</div>
-<h3>مشروعات ${esc(d.name.split(" (")[0])} في ${CITY[cityKey].label} (${projects.length})</h3>
-<div class="dc-projects">${projects.map(projectCard).join("")}</div>
+<h3>مشروعات ${esc(d.name.split(" (")[0])} في ${CITY[cityKey].label}${projects.some((x) => !x.note) ? ` (${projects.filter((x) => !x.note).length})` : ""}</h3>
+<div class="dc-projects">${projects.filter((x) => !x.note).map(projectCard).join("")}</div>${projects.filter((x) => x.note).map((x) => `<p class="dc-note"><b>سابقة أعمال — ${esc(x.name)}</b> (${esc(x.place)}): ${esc([x.status, x.desc].filter(Boolean).join(" — "))}</p>`).join("")}
 ${otherCount ? `<p class="dc-also">وللشركة ${otherCount === 1 ? "مشروع" : otherCount + " مشروعات"} في <a href="/developers/${CITY[otherKey].slug}/#${d.slug}">${CITY[otherKey].label}</a>.</p>` : ""}
 <div class="dc-links"><a href="/developers/${d.slug}/">الملف الكامل والمصادر ↖</a>${official}</div>
 </section>`;
@@ -179,7 +179,7 @@ ${table}
 ${list.map((x, i) => devCard(x, i + 1, cityKey)).join("\n")}
 <h2>ما ينقص عند الجميع</h2><p>${COMMON_GAP}</p>
 <h2>أسئلة شائعة</h2><div class="faq-block">${faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>
-<p><small>آخر تحديث: ${MODIFIED}. الصور منقولة من المواقع الرسمية للمطورين للتعريف بمشروعاتهم، وحقوقها لأصحابها؛ أي مطور يطلب تعديل صورة أو حذفها يُستجاب له. المشروعات بلا صورة رسمية متاحة تظهر ببطاقة نصية. لتصحيح أي بيان: <a href="/corrections/">اطلب تصحيحًا</a> · <a href="/methodology/">المنهجية</a> · <a href="/disclosure/">الإفصاح</a>.</small></p>`;
+<p><small>آخر تحديث: ${MODIFIED}. الصور منقولة من المواقع الرسمية للمطورين أو مما نُشر عن المشروعات للتعريف بها، وحقوقها لأصحابها؛ أي مطور يطلب تعديل صورة أو حذفها يُستجاب له. المشروعات التي لم نجد لها صورة منشورة يظهر لها رسم توضيحي من الدليل لا يمثل التصميم الفعلي. لتصحيح أي بيان: <a href="/corrections/">اطلب تصحيحًا</a> · <a href="/methodology/">المنهجية</a> · <a href="/disclosure/">الإفصاح</a>.</small></p>`;
   const main = `<main>${hero}<section class="section"><div class="wrap">${body}</div></section></main>`;
   return `<!doctype html><html lang="ar" dir="rtl">${head}<body>${chrome.header}${breadcrumb}${main}${chrome.footer}</body></html>`;
 }

@@ -45,7 +45,7 @@ export const PROFILES = {
         chips: ["مبانٍ وفيلات مسلّمة", "ضمن 1,065 وحدة"],
         desc: "عمارات وفيلات وتاون هاوس مسلّمة ضمن المراحل التي نفّذتها المجموعة داخل جولف سيتي العبور.",
         image: "/img/projects/sondos.webp", imageKind: "photo", compound: "/compounds/golf-city/" },
-      { name: "وحدات مسلّمة في الحيين السادس والسابع", city: "obour", place: "الحي السادس والحي السابع، العبور", status: "مسلّم",
+      { name: "وحدات مسلّمة في الحيين السادس والسابع", note: true, city: "obour", place: "الحي السادس والحي السابع، العبور", status: "مسلّم",
         chips: ["سابقة أعمال قائمة"], desc: "مبانٍ سكنية قائمة ضمن سابقة أعمال المجموعة في العبور القديمة." },
     ],
   },
@@ -65,7 +65,7 @@ export const PROFILES = {
         desc: "إنشاءات وتسليم مراحل داخل كمبوند جولف سيتي العبور، من عمارات وفيلات وتاون هاوس.",
         image: "/img/projects/golfcanary.webp", imageKind: "photo", compound: "/compounds/golf-city/" },
       { name: "كناري ريزيدنس (ضمن المجموعة)", city: "new", place: "الحي 25، العبور الجديدة", status: "إطلاق 16 نوفمبر 2026",
-        chips: ["مشروع برافو عوده"], desc: "يُذكر ضمن مشروعات المجموعة؛ التفاصيل في بطاقة عوده.", compound: "/compounds/canary/" },
+        chips: ["مشروع برافو عوده"], desc: "يُذكر ضمن مشروعات المجموعة؛ التفاصيل في بطاقة عوده.", compound: "/compounds/canary/" , image: "/img/projects/canary.webp", imageKind: "render" },
     ],
   },
   alashraaf: {
@@ -86,8 +86,8 @@ export const PROFILES = {
       { name: "Quest Towers", city: "obour", place: "قلب مدينة العبور", status: "",
         chips: ["سكني"], amen: "منازل ذكية، أمن وكاميرات 24 ساعة، مواقف خاصة، مولد، مسجد.", desc: "", image: "/img/projects/ash-questtowers.webp", imageKind: "render" },
       { name: "REVEAL", city: "obour", place: "قلب مدينة العبور", status: "مرحلة الخرسانة",
-        chips: ["24 مبنى", "سكني وتجاري وطبي وفندقي"], desc: "بنية تحتية ذكية بالشراكة مع فودافون." },
-      { name: "مشروعات بيت الوطن", city: "new", place: "بيت الوطن (الحي 24)، العبور الجديدة", status: "وحدات متأخرة التسليم بحسب تغطيات 2025",
+        chips: ["24 مبنى", "سكني وتجاري وطبي وفندقي"], desc: "بنية تحتية ذكية بالشراكة مع فودافون." , image: "/img/projects/ash-reveal.webp", imageKind: "render" },
+      { name: "مشروعات بيت الوطن", note: true, city: "new", place: "بيت الوطن (الحي 24)، العبور الجديدة", status: "وحدات متأخرة التسليم بحسب تغطيات 2025",
         chips: ["مبانٍ سكنية"], desc: "تغطية تفصيلة (نوفمبر 2025) عن وحدة متعاقد عليها في 2020 بتسليم خلال 3 سنوات لم تُسلَّم، ودعوى مدنية مقيدة برقم 1383 لسنة 2025." },
     ],
   },
@@ -110,7 +110,7 @@ export const PROFILES = {
     projects: [
       { name: "جاردينيا 3", city: "obour", place: "الحي الثاني — مركز مدينة العبور", status: "",
         chips: ["9 أفدنة", "21 عمارة", "140–270 م²", "نسبة بناء 25%", "أرضي + 4"], amen: "75% لاندسكيب ومسطحات مائية، مول، ممشى، جيم، جراج لكل شقة، بوابات إلكترونية.",
-        desc: "شقق ودوبلكس وبنتهاوس بمقدم من 25% وتقسيط حتى 5 سنوات (بحسب موقع الشركة)." },
+        desc: "شقق ودوبلكس وبنتهاوس بمقدم من 25% وتقسيط حتى 5 سنوات (بحسب موقع الشركة)." , image: "/img/projects/mol-gardenia3.webp", imageKind: "render" },
       { name: "جاردينيا تاون", city: "new", place: "قلب العبور الجديدة قرب طريق الإسماعيلية", status: "",
         chips: ["من 115 م²", "تقسيط حتى 7 سنوات"], amen: "مسجد، صيانة ونظافة دورية، جراج، بوابات إلكترونية.",
         desc: "", image: "/img/projects/mol-gardeniatown.webp", imageKind: "render" },
@@ -123,8 +123,8 @@ export const PROFILES = {
     projects: [
       { name: "سيتاليا كمبوند", city: "new", place: "العبور الجديدة", status: "",
         chips: ["13 فدانًا", "80–220 م²", "من ≈ 2.5 مليون ج"], amen: "مساحات خضراء ومنطقة تجارية متكاملة.",
-        desc: "شقق 2 و3 و4 غرف، مقدم من 10% وتقسيط حتى 8 سنوات (بحسب موقع الشركة)." },
-      { name: "SIA Town", city: "new", place: "شارع التسعين — منطقة 2600 فدان، العبور الجديدة", status: "", chips: ["متعدد الأنشطة"], desc: "" },
+        desc: "شقق 2 و3 و4 غرف، مقدم من 10% وتقسيط حتى 8 سنوات (بحسب موقع الشركة)." , image: "/img/projects/val-citalia.webp", imageKind: "render" },
+      { name: "SIA Town", city: "new", place: "شارع التسعين — منطقة 2600 فدان، العبور الجديدة", status: "", chips: ["متعدد الأنشطة"], desc: "" , image: "/img/projects/val-sia.webp", imageKind: "render" },
       { name: "سيركل 9 مول", city: "obour", place: "قلب مدينة العبور", status: "", chips: ["تجاري", "طبي"],
         amen: "سلالم متحركة، مصاعد بانورامية، أمن، مواقف.", desc: "", image: "/img/projects/val-circle9.webp", imageKind: "render" },
       { name: "وايت مول", city: "obour", place: "محور الزهور — المحور الرئيسي للحي الثامن", status: "", chips: ["تجاري", "طبي", "+120 موقف"],
@@ -150,7 +150,7 @@ export const PROFILES = {
       { name: "فيالي ريزيدنس", city: "new", place: "العبور الجديدة", status: "لم يبدأ التسليم",
         chips: ["43,677 م² (≈ 11 فدانًا)", "267 وحدة (الموقع)", "أرضي + 5"], amen: "حمام سباحة مركزي، مناطق شواء ويوجا، ممشى، خدمات تجارية، دخول آمن.",
         desc: "تصريح رئيس المجلس يذكر 558 وحدة في 19 مبنى — تباين مع الموقع يستحق السؤال.", image: "/img/projects/mrs-viale.webp", imageKind: "render", compound: "/compounds/vaily-residence/" },
-      { name: "مبانٍ مستقلة", city: "new", place: "بيت الوطن وغيرها", status: "مسلّمة", chips: [], desc: "ضمن 20 مشروعًا معلنًا في مصر دون تواريخ." },
+      { name: "مبانٍ مستقلة", note: true, city: "new", place: "بيت الوطن وغيرها", status: "مسلّمة", chips: [], desc: "ضمن 20 مشروعًا معلنًا في مصر دون تواريخ." },
     ],
   },
   metwadee: {
@@ -161,8 +161,8 @@ export const PROFILES = {
       { name: "جدة مول (GDA Mall)", city: "obour", place: "الحي السابع — على خط 10", status: "تسليم 2027",
         chips: ["11 فدانًا", "محلات 26–82 م²", "4 نواصي"], desc: "سعر معلن للمتر التجاري 200,000 ج، مقدم 25% وتقسيط حتى 5 سنوات.",
         image: "/img/projects/met-gda.webp", imageKind: "render", compound: "/compounds/jeddah-mall/" },
-      { name: "ذا مارس", city: "new", place: "العبور الجديدة", status: "", chips: ["7 أفدنة (وسطاء)"], desc: "لا أسعار رسمية؛ المتداول من منصات وسيطة.", compound: "/compounds/the-mars/" },
-      { name: "اوبو مول", city: "new", place: "العبور الجديدة", status: "", chips: ["تجاري"], desc: "", compound: "/compounds/obour-mall/" },
+      { name: "ذا مارس", city: "new", place: "العبور الجديدة", status: "", chips: ["7 أفدنة (وسطاء)"], desc: "لا أسعار رسمية؛ المتداول من منصات وسيطة.", compound: "/compounds/the-mars/" , image: "/img/projects/met-mars.webp", imageKind: "render", credit: "web" },
+      { name: "اوبو مول", city: "new", place: "العبور الجديدة", status: "", chips: ["تجاري"], desc: "", compound: "/compounds/obour-mall/" , image: "/img/projects/met-obomall.webp", imageKind: "illustration" },
     ],
   },
   mazaya: {
@@ -172,7 +172,7 @@ export const PROFILES = {
     projects: [
       { name: "Town Ten New Oraby", city: "obour", place: "مدخل العبور — بجوار جمعية أحمد عرابي، على محور خط 10", status: "طُرح أغسطس 2026",
         chips: ["25 فدانًا", "من 113 م²"], amen: "نادٍ، لاجون، سكاي ووك، بادل، سينما مفتوحة، شواحن سيارات كهربائية.",
-        desc: "الشركة تصف الموقع بأنه في «العبور القديمة» على أعلى نقاط المدينة.", compound: "/compounds/town-ten/" },
+        desc: "الشركة تصف الموقع بأنه في «العبور القديمة» على أعلى نقاط المدينة.", compound: "/compounds/town-ten/" , image: "/img/projects/maz-townten.webp", imageKind: "render", credit: "web" },
     ],
   },
   eagle: {
@@ -181,7 +181,7 @@ export const PROFILES = {
     projects: [
       { name: "جلوري جاردنز", city: "new", place: "على خط 10 — أمام الحي التاسع", status: "استلام 30 شهرًا من التعاقد (مصدر تسويقي)",
         chips: ["16 مبنى", "≈ 324 وحدة", "من 75 م²", "ستريب مول"], amen: "جيم، نادٍ، مسارات جري، كاميرات وأمن.",
-        desc: "المتداول: نحو 22,000 ج/م² و10% مقدم على 7 سنوات — من وسطاء لا من الشركة.", compound: "/compounds/glory-gardens/" },
+        desc: "المتداول: نحو 22,000 ج/م² و10% مقدم على 7 سنوات — من وسطاء لا من الشركة.", compound: "/compounds/glory-gardens/" , image: "/img/projects/eag-glory.webp", imageKind: "render", credit: "web" },
     ],
   },
   foryou: {
@@ -201,8 +201,8 @@ export const PROFILES = {
     projects: [
       { name: "River Park", city: "new", place: "الجولدن سكوير — على خط 10 أمام فيلات الحي الثامن", status: "بدأ التنفيذ",
         chips: ["11 فدانًا", "18 عمارة", "من ≈ 117 م²"], amen: "بحيرات، حمامات سباحة، ستريب مول.",
-        desc: "لا تخلط بينه وبين «ريفر بارك العبور» المنسوب لشركة إنتر بيلد.", compound: "/compounds/river-park/" },
-      { name: "أعمال في الجولف والحيين السادس والتاسع", city: "obour", place: "العبور", status: "بحسب تصريحات الشركة", chips: [], desc: "دون أعداد وحدات أو تواريخ منشورة." },
+        desc: "لا تخلط بينه وبين «ريفر بارك العبور» المنسوب لشركة إنتر بيلد.", compound: "/compounds/river-park/" , image: "/img/projects/rae-riverpark.webp", imageKind: "render", credit: "web" },
+      { name: "أعمال في الجولف والحيين السادس والتاسع", note: true, city: "obour", place: "العبور", status: "بحسب تصريحات الشركة", chips: [], desc: "دون أعداد وحدات أو تواريخ منشورة." },
     ],
   },
   rock: {
@@ -214,7 +214,7 @@ export const PROFILES = {
       { name: "روك فيل", city: "obour", place: "الحي الخامس، العبور", status: "مشروع قائم (الموقع يكتب «تحت الإنشاء»)",
         chips: ["101 فيلا", "228–553 م²", "50,000 م²", "≈ 40% خضراء"], amen: "سبا، يوجا، منطقة أطفال، أمن 24 ساعة، منطقة تجارية.",
         desc: "", image: "/img/projects/rock-ville.webp", imageKind: "render" },
-      { name: "روك فيل بلازا", city: "obour", place: "الحي الخامس، العبور", status: "", chips: ["3,814 م² تجاري"], desc: "" },
+      { name: "روك فيل بلازا", city: "obour", place: "الحي الخامس، العبور", status: "", chips: ["3,814 م² تجاري"], desc: "" , image: "/img/projects/rock-plaza.webp", imageKind: "photo" },
     ],
   },
   turath: {
@@ -223,10 +223,10 @@ export const PROFILES = {
     facts: [["منذ", "2015"], ["مشروعات معلنة", "+50 · +4,000 وحدة"], ["تسليم موثق", "110 فيلات — يوليو 2025"]],
     projects: [
       { name: "فيلات تراث", city: "obour", place: "الحي الخامس، العبور", status: "بدأ التسليم يوليو 2025",
-        chips: ["110 فيلات", "298–382 م²", "47,000 م²"], amen: "جيم، سبا، حمام سباحة، أمن، ألعاب أطفال، مضمار جري.", desc: "توين وتاون وكوارتر فيلا." },
+        chips: ["110 فيلات", "298–382 م²", "47,000 م²"], amen: "جيم، سبا، حمام سباحة، أمن، ألعاب أطفال، مضمار جري.", desc: "توين وتاون وكوارتر فيلا." , image: "/img/projects/tur-villas.webp", imageKind: "render", credit: "web" },
       { name: "تراث بارك", city: "new", place: "محور الخط العاشر", status: "تسليم 2027 (مصدر صحفي)",
         chips: ["31 فدانًا", "نسبة بناء 18%", "من 125 م²"], amen: "مول، مجمع طبي وإداري، بحيرات وشلالات، شواحن سيارات.",
-        desc: "مقدم من 10% وحتى 100 شهر وخصم نقدي حتى 40% (معلن من الشركة)." },
+        desc: "مقدم من 10% وحتى 100 شهر وخصم نقدي حتى 40% (معلن من الشركة)." , image: "/img/projects/tur-park.webp", imageKind: "render", credit: "web" },
     ],
   },
   brevan: {
@@ -235,8 +235,8 @@ export const PROFILES = {
     projects: [
       { name: "ليك هاوس", city: "new", place: "العبور الجديدة", status: "",
         chips: ["9.5 فدان", "19 مبنى", "155–180 م²", "180 م² = 4.5 مليون ج"], amen: "حراسة 24 ساعة، حمامات سباحة، مول، جراج ذكي تحت الأرض، مسطحات مائية.",
-        desc: "شقة 180 م² بـ4,500,000 ج ومقدم 15% وتقسيط حتى 7 سنوات (عرض منشور على الموقع الرسمي)." },
-      { name: "بريفان 90 مول · داون تاون مول", city: "new", place: "العبور الجديدة", status: "", chips: ["تجاري"], desc: "" },
+        desc: "شقة 180 م² بـ4,500,000 ج ومقدم 15% وتقسيط حتى 7 سنوات (عرض منشور على الموقع الرسمي)." , image: "/img/projects/brv-lake.webp", imageKind: "render", credit: "web" },
+      { name: "بريفان 90 مول · داون تاون مول", city: "new", place: "العبور الجديدة", status: "", chips: ["تجاري"], desc: "" , image: "/img/projects/brv-malls.webp", imageKind: "illustration" },
     ],
   },
   reflect: {
@@ -245,11 +245,11 @@ export const PROFILES = {
     facts: [["جهة تشغيل (سيليكت)", "KAD"], ["استثمار معلن", "2 مليار ج (سيليكت)"]],
     projects: [
       { name: "O Jade", city: "obour", place: "الحزام الأخضر بين الحيين السادس والسابع", status: "تسليم 2027 (منصات)",
-        chips: ["8 أفدنة", "9 مبانٍ", "111–222 م²"], amen: "80% خضراء، بحيرات ونوافير، منازل ذكية، طاقة شمسية.", desc: "" },
-      { name: "سيليكت مول", city: "obour", place: "مدينة العبور", status: "", chips: ["تجاري", "140–300 ألف ج/م²"], desc: "تشغيل KAD وتأجير إيجي ماب." },
+        chips: ["8 أفدنة", "9 مبانٍ", "111–222 م²"], amen: "80% خضراء، بحيرات ونوافير، منازل ذكية، طاقة شمسية.", desc: "" , image: "/img/projects/ref-ojade.webp", imageKind: "render", credit: "web" },
+      { name: "سيليكت مول", city: "obour", place: "مدينة العبور", status: "", chips: ["تجاري", "140–300 ألف ج/م²"], desc: "تشغيل KAD وتأجير إيجي ماب." , image: "/img/projects/ref-select.webp", imageKind: "illustration" },
       { name: "مومنت كوميونيتي", city: "new", place: "محور الخط العاشر — بجوار السنترال بارك", status: "تسليم 2029 (منصات)",
-        chips: ["28 فدانًا", "56–167 م²"], amen: "نادٍ، حمامات سباحة، بوابات ذكية، مسارات جري.", desc: "" },
-      { name: "انفينيتي · فيرست · فيلفيت مول", city: "new", place: "العبور الجديدة", status: "", chips: ["تجاري"], desc: "" },
+        chips: ["28 فدانًا", "56–167 م²"], amen: "نادٍ، حمامات سباحة، بوابات ذكية، مسارات جري.", desc: "" , image: "/img/projects/ref-moment.webp", imageKind: "render", credit: "web" },
+      { name: "انفينيتي · فيرست · فيلفيت مول", city: "new", place: "العبور الجديدة", status: "", chips: ["تجاري"], desc: "" , image: "/img/projects/ref-infinity.webp", imageKind: "render", credit: "web" },
     ],
   },
   redin: {
@@ -275,7 +275,7 @@ export const PROFILES = {
     facts: [["منذ", "1994"], ["رأس مال معلن", "225 مليون ج"], ["استثمار معلن", "600 مليون ج (هليوبوليس هيلز)"]],
     projects: [
       { name: "هليوبوليس هيلز", city: "obour", place: "منطقة الفيلات، العبور", status: "تأخير موثق؛ إعلانات حديثة «استلام فوري»",
-        chips: ["18 فدانًا", "164 فيلا/تاون هاوس", "حديقة خاصة لكل وحدة"], desc: "موعد التسليم المعلن 2020 ثم نهاية 2021، مع شكاوى تأخير منشورة في 2022." },
+        chips: ["18 فدانًا", "164 فيلا/تاون هاوس", "حديقة خاصة لكل وحدة"], desc: "موعد التسليم المعلن 2020 ثم نهاية 2021، مع شكاوى تأخير منشورة في 2022." , image: "/img/projects/oud-hhills.webp", imageKind: "plan", credit: "web" },
     ],
   },
   murtaqa: {
@@ -293,7 +293,7 @@ export const PROFILES = {
     facts: [["المقر", "الحي الثالث — محور السادات"]],
     projects: [
       { name: "فلو بارك (فلو هايتس سابقًا)", city: "obour", place: "الحي الثالث — قرب سيتي كلوب وكارفور وعرابي", status: "",
-        chips: ["22 فدانًا", "من 120 م²", "شقق وفيلات"], desc: "وحدات من غرفة إلى 4 غرف، وجاردن هاوس وسكاي فيو وتريو فيلا." },
+        chips: ["22 فدانًا", "من 120 م²", "شقق وفيلات"], desc: "وحدات من غرفة إلى 4 غرف، وجاردن هاوس وسكاي فيو وتريو فيلا." , image: "/img/projects/flow-park.webp", imageKind: "render", credit: "web" },
     ],
   },
   rg: {
@@ -316,7 +316,7 @@ export const PROFILES = {
       { name: "جازيل ريزيدنس", city: "new", place: "الحي 14 — على الطريق الدائري الثاني، العبور الجديدة", status: "",
         chips: ["7 أفدنة", "46–153 م²"], amen: "أمن 24 ساعة، بوابات ذكية، حديقة مركزية، خدمات تجارية.", desc: "",
         image: "/img/projects/afg-jazeel.webp", imageKind: "render" },
-      { name: "نوفا ريزيدنس", city: "obour", place: "العبور", status: "", chips: [], desc: "غير مذكور على الموقع الرسمي." },
+      { name: "نوفا ريزيدنس", city: "obour", place: "العبور", status: "", chips: [], desc: "غير مذكور على الموقع الرسمي." , image: "/img/projects/afg-nova.webp", imageKind: "illustration" },
     ],
   },
   avamina: {
@@ -327,7 +327,7 @@ export const PROFILES = {
     projects: [
       { name: "أورو العبور", city: "obour", place: "الحي السادس — قرب طريق بلبيس", status: "تسليم معلن ديسمبر 2026",
         chips: ["28 فدانًا", "≈ 200 فيلا", "تاون هاوس 288–302 م²", "ستريب مول"], amen: "نادٍ، منتجع صحي، حمامات سباحة، مسارات جري.",
-        desc: "أنظمة متداولة من 10% مقدم على 6 سنوات (كتيب على منصة وسيطة)." },
+        desc: "أنظمة متداولة من 10% مقدم على 6 سنوات (كتيب على منصة وسيطة)." , image: "/img/projects/ava-oro.webp", imageKind: "render", credit: "web" },
     ],
   },
 };
