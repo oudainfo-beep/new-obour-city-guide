@@ -90,7 +90,7 @@ const CSS = `<style>
 .dc-proj .st{font-size:.82rem;font-weight:700;color:#2f7d5b}
 .dc-chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .dc-chips span{font-size:.76rem;background:#eef4f0;color:#123b2f;border-radius:999px;padding:.15rem .55rem}
-.dc-proj p{margin:0;font-size:.9rem}
+.dc-proj p{margin:0;font-size:.9rem}.dc-proj p.am{font-size:.82rem;color:#4a5a52}
 .dc-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-weight:700}
 .dc-also{font-size:.85rem;color:#6b6457;margin-top:.6rem}
 @media(max-width:600px){.dc-bars div{grid-template-columns:110px 1fr 30px;font-size:.8rem}.dc-card{padding:1rem}.dc-head{flex-wrap:nowrap;align-items:flex-start}.dc-badge{width:44px;height:44px;font-size:1.2rem}.dc-head h2{font-size:1.15rem}.dc-score b{font-size:1.4rem}.dc-facts{grid-template-columns:1fr 1fr}.dc-facts div{padding:.55rem .7rem;font-size:.85rem}.dc-rank-table{min-width:0!important}.dc-rank-table th:nth-child(3),.dc-rank-table td:nth-child(3){display:none}.dc-stats{grid-template-columns:1fr 1fr}}
@@ -98,10 +98,10 @@ const CSS = `<style>
 
 function projectCard(pr) {
   const media = pr.image
-    ? `<figure><img src="${pr.image}" alt="${esc(pr.name)} — ${esc(pr.place)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>${pr.imageKind === "render" ? "تصور معماري من المطور" : "صورة من الموقع"}</figcaption></figure>`
+    ? `<figure><img src="${pr.image}" alt="${esc(pr.name)} — ${esc(pr.place)}" width="800" height="500" loading="lazy" decoding="async"><figcaption>${pr.imageKind === "render" ? "تصور معماري — من موقع المطور" : "صورة فعلية — من موقع المطور"}</figcaption></figure>`
     : `<figure aria-hidden="true"><div class="ph">${esc(pr.name)}</div></figure>`;
   const chips = (pr.chips || []).length ? `<div class="dc-chips">${pr.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
-  return `<article class="dc-proj">${media}<div class="b"><h3>${pr.compound ? `<a href="${pr.compound}">${esc(pr.name)}</a>` : esc(pr.name)}</h3><div class="pl">⌖ ${esc(pr.place)}</div>${pr.status ? `<div class="st">${esc(pr.status)}</div>` : ""}${chips}${pr.desc ? `<p>${esc(pr.desc)}</p>` : ""}</div></article>`;
+  return `<article class="dc-proj">${media}<div class="b"><h3>${pr.compound ? `<a href="${pr.compound}">${esc(pr.name)}</a>` : esc(pr.name)}</h3><div class="pl">⌖ ${esc(pr.place)}</div>${pr.status ? `<div class="st">${esc(pr.status)}</div>` : ""}${chips}${pr.amen ? `<p class="am">✦ ${esc(pr.amen)}</p>` : ""}${pr.desc ? `<p>${esc(pr.desc)}</p>` : ""}</div></article>`;
 }
 
 function devCard({ d, p, projects }, cityRank, cityKey) {
@@ -179,7 +179,7 @@ ${table}
 ${list.map((x, i) => devCard(x, i + 1, cityKey)).join("\n")}
 <h2>ما ينقص عند الجميع</h2><p>${COMMON_GAP}</p>
 <h2>أسئلة شائعة</h2><div class="faq-block">${faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>
-<p><small>آخر تحديث: ${MODIFIED}. الصور: تصورات ومشاهد منشورة من المطورين أنفسهم؛ المشروعات بلا صورة تظهر ببطاقة نصية. لتصحيح أي بيان: <a href="/corrections/">اطلب تصحيحًا</a> · <a href="/methodology/">المنهجية</a> · <a href="/disclosure/">الإفصاح</a>.</small></p>`;
+<p><small>آخر تحديث: ${MODIFIED}. الصور منقولة من المواقع الرسمية للمطورين للتعريف بمشروعاتهم، وحقوقها لأصحابها؛ أي مطور يطلب تعديل صورة أو حذفها يُستجاب له. المشروعات بلا صورة رسمية متاحة تظهر ببطاقة نصية. لتصحيح أي بيان: <a href="/corrections/">اطلب تصحيحًا</a> · <a href="/methodology/">المنهجية</a> · <a href="/disclosure/">الإفصاح</a>.</small></p>`;
   const main = `<main>${hero}<section class="section"><div class="wrap">${body}</div></section></main>`;
   return `<!doctype html><html lang="ar" dir="rtl">${head}<body>${chrome.header}${breadcrumb}${main}${chrome.footer}</body></html>`;
 }
