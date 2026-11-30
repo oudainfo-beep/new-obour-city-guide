@@ -22,6 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEVELOPERS as SCORED_DEVELOPERS } from "./lib/developers-data.mjs";
+import { PROFILES as DEV_PROFILES } from "./lib/developers-projects.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const clientDir = path.join(root, "client");
@@ -135,6 +136,11 @@ const COMPOUNDS = extractArray(path.join(root, "scripts", "seo-phase2-compounds.
 const DEVELOPERS = SCORED_DEVELOPERS.map((d) => ({
   rank: d.rank, slug: d.slug, name: d.name, domain: d.domain, reviewed: d.reviewed, projects: d.projects,
   scores: d.scores, total: d.totalLabel, published: d.published, note: d.note,
+  about: DEV_PROFILES[d.slug]?.about || "",
+  cities: [...new Set((DEV_PROFILES[d.slug]?.projects || []).map((x) => x.city).filter((c) => c !== "out"))].map((c) => (c === "obour" ? "مدينة العبور" : "العبور الجديدة")),
+  cityProjects: (DEV_PROFILES[d.slug]?.projects || []).filter((x) => x.city !== "out" && !x.note).map((x) => ({
+    name: x.name, city: x.city === "obour" ? "مدينة العبور" : "العبور الجديدة", place: x.place, status: x.status || "", facts: x.chips || [],
+    url: `https://obourguide.com/developers/${x.city === "obour" ? "obour" : "new-obour"}/#${d.slug}` })),
 }));
 
 // ---------------------------------------------------------------------------

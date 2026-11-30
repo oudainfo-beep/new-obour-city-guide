@@ -17,6 +17,8 @@
  *  1b.3  اختصار العناوين التي تتجاوز 62 محرفًا (6 صفحات) — قائمة صريحة، لا قصّ آلي.
  *  1b.4  llms.txt — ملف إرشاد لزواحف نماذج اللغة (اختياري، مفعّل بعلم ENABLE_LLMS_TXT).
  */
+import { DEVELOPERS } from "./lib/developers-data.mjs";
+import { PROFILES as DEV_PROFILES } from "./lib/developers-projects.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -187,6 +189,17 @@ function fixLongTitle(html, slug) {
 // ---------------------------------------------------------------------------
 // 1b.4 — llms.txt
 // ---------------------------------------------------------------------------
+function devCitiesLlms() {
+  const sec = (c, title) => {
+    const list = DEVELOPERS.filter((d) => (DEV_PROFILES[d.slug]?.projects || []).some((x) => x.city === c));
+    return `## ${title}\n` + list.map((d, i) => {
+      const pr = DEV_PROFILES[d.slug].projects.filter((x) => x.city === c && !x.note).map((x) => x.name);
+      return `${i + 1}. [${d.name}](${SITE}/developers/${d.slug}/) — ${d.totalLabel}/5${pr.length ? " — " + pr.join("، ") : ""}`;
+    }).join("\n");
+  };
+  return sec("obour", "مطورو مدينة العبور (الترتيب على المعايير الخمسة)") + "\n\n" + sec("new", "مطورو العبور الجديدة (الترتيب على المعايير الخمسة)");
+}
+
 function writeLlmsTxt() {
   if (!ENABLE_LLMS_TXT) return;
   const out = path.join(clientDir, "public", "llms.txt");
@@ -201,7 +214,7 @@ function writeLlmsTxt() {
 - [من نحن](${SITE}/about-us/)
 - [السياسة التحريرية](${SITE}/editorial-policy/)
 - [منهجية تقييم المطورين](${SITE}/methodology/)
-- [الإفصاح والشفافية](${SITE}/disclosure/): استقلال الدليل عن كل الكيانات المُدرجة وعدم وجود علاقة تجارية مع أي مطور
+- [الإفصاح والشفافية](${SITE}/disclosure/)
 - [المصادر](${SITE}/sources/)
 - [سياسة التصحيح](${SITE}/corrections/)
 
@@ -219,8 +232,13 @@ function writeLlmsTxt() {
 - [دليل الشراء](${SITE}/buying-guide/)
 - [دليل المطورين والمعايير الخمسة](${SITE}/developers/)
 - [أفضل 10 مطورين في مدينة العبور — ترتيب تحريري](${SITE}/best-developers-obour/)
+- [مطورو مدينة العبور ومشروعاتهم](${SITE}/developers/obour/): ترتيب مطوري العبور القائمة مع تفاصيل وصور كل مشروع
+- [مطورو العبور الجديدة ومشروعاتهم](${SITE}/developers/new-obour/): ترتيب مطوري العبور الجديدة مع تفاصيل وصور كل مشروع
+- [بيانات المطورين بصيغة JSON](${SITE}/data/obour-developers.json)
 - [الاستثمار العقاري](${SITE}/investment/)
 - [أخطاء شائعة قبل التوقيع](${SITE}/mistakes/)
+
+${devCitiesLlms()}
 
 ## الخدمات والأدلة
 - [فهرس كل الأدلة](${SITE}/directory/)

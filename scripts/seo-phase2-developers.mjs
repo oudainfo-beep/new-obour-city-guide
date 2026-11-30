@@ -33,6 +33,7 @@ const rep = (k, m) => report.push(`[${k}] ${m}`);
 // ---------------------------------------------------------------------------
 // البيانات — المصدر الوحيد: scripts/lib/developers-data.mjs (24 مطورًا مقيَّمين ومرتّبين بالدرجة)
 import { DEVELOPERS as SCORED, CRITERIA, COMMON_GAP } from "./lib/developers-data.mjs";
+import { PROFILES as DEV_PROFILES } from "./lib/developers-projects.mjs";
 // صفحات البروفايل تُبنى للكل بنفس القالب؛ total كنص لعرض عُشر واحد دائمًا.
 const DEVELOPERS = SCORED.map((d) => ({ ...d, total: d.totalLabel, note: d.profileNote || d.note }));
 
@@ -98,6 +99,16 @@ function pendingBlock(d) {
 <p>«قيد الاستكمال» ليست درجة سلبية؛ تعني أن الدليل العلني غير كافٍ للمقارنة الدقيقة. أي شركة ترسل بياناتها المنشورة القابلة للفحص تدخل الجدول الرئيسي في <a href="/developers/">دليل المطورين</a> بنفس المعايير المطبقة على الجميع.</p>`;
 }
 
+function cityProjectsBlock(slug) {
+  const pr = (DEV_PROFILES[slug]?.projects || []).filter((x) => x.city !== "out" && !x.note);
+  if (!pr.length) return "";
+  const part = (c, label, href) => {
+    const list = pr.filter((x) => x.city === c);
+    return list.length ? `<li><strong><a href="${href}#${slug}">${label}</a>:</strong> ${list.map((x) => x.name).join(" · ")}</li>` : "";
+  };
+  return `<h2>المشروعات حسب المدينة</h2><ul>${part("obour", "مدينة العبور", "/developers/obour/")}${part("new", "العبور الجديدة", "/developers/new-obour/")}</ul><p>تفاصيل كل مشروع (المساحة والوحدات والحالة والأسعار المعلنة والصور) في صفحتي <a href="/developers/obour/">مطورو العبور</a> و<a href="/developers/new-obour/">مطورو العبور الجديدة</a>.</p>`;
+}
+
 function developerPage(chrome, d) {
   const url = `${SITE}/developers/${d.slug}/`;
   const title = `${d.name} في العبور والعبور الجديدة: البيانات المنشورة | دليل العبور`;
@@ -135,6 +146,7 @@ ${missingList}
 <li><strong>البناء والكثافة:</strong> قارن نسبة البناء والارتفاعات المعلنة بالمخطط الرسمي للحي.</li>
 </ol>
 ${officialLink}
+${cityProjectsBlock(d.slug)}
 <h2>صفحات ذات صلة</h2>
 <p><a href="/developers/">دليل المطورين — الجدول الكامل</a> · <a href="/methodology/">منهجية التقييم الخمسة</a> · <a href="/prices/">أسعار العقارات في العبور الجديدة</a> · <a href="/buying-guide/">دليل الشراء خطوة بخطوة</a></p>
 <p>مطورون آخرون بنفس القالب: <a href="/developers/${p1.slug}/">${p1.name}</a> · <a href="/developers/${p2.slug}/">${p2.name}</a></p>`;

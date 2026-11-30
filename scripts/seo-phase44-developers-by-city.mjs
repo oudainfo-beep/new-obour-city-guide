@@ -152,11 +152,20 @@ function cityPage(chrome, cityKey) {
 
   const schemas = [
     { "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url, inLanguage: "ar-EG", dateModified: MODIFIED,
-      publisher: { "@id": SITE + "/#org" }, about: { "@type": "Place", name: C.label },
+      publisher: { "@id": SITE + "/#org" }, about: { "@type": "City", name: C.label, containedInPlace: { "@type": "AdministrativeArea", name: "محافظة القليوبية" } },
+      ...(firstImg ? { primaryImageOfPage: { "@type": "ImageObject", url: SITE + firstImg } } : {}), isPartOf: { "@type": "WebSite", name: "دليل العبور والعبور الجديدة", url: SITE + "/" },
       mainEntity: { "@type": "ItemList", name: `مطورو ${C.label}`, numberOfItems: list.length, itemListOrder: "https://schema.org/ItemListOrderDescending",
         itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${url}#${x.d.slug}`,
-          item: { "@type": "Organization", name: x.d.name, alternateName: x.d.nameEn, ...(x.d.domain ? { sameAs: x.d.domain } : {}),
+          item: { "@type": "Organization", "@id": `${SITE}/developers/${x.d.slug}/#developer`, name: x.d.name, alternateName: x.d.nameEn, ...(x.d.domain ? { sameAs: x.d.domain } : {}),
             description: `${x.d.totalLabel}/5 — ${x.d.shortNote}`, subjectOf: { "@type": "WebPage", url: `${SITE}/developers/${x.d.slug}/` } } })) } },
+    { "@context": "https://schema.org", "@graph": list.flatMap((x) => x.projects.filter((pr) => !pr.note).map((pr, k) => ({
+      "@type": /مول|Mall|Plaza|بلازا|Quest Commercial|Walk/i.test(pr.name) ? "ShoppingCenter" : "Residence",
+      "@id": `${url}#${x.d.slug}-p${k + 1}`, name: pr.name, url: `${url}#${x.d.slug}`,
+      ...(pr.image && pr.imageKind !== "illustration" ? { image: SITE + pr.image } : {}),
+      address: { "@type": "PostalAddress", streetAddress: pr.place, addressLocality: C.label, addressRegion: "القليوبية", addressCountry: "EG" },
+      containedInPlace: { "@type": "City", name: C.label },
+      description: [`مشروع ${x.d.name}`, pr.status, ...(pr.chips || [])].filter(Boolean).join(" · "),
+    }))) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE + "/" },
       { "@type": "ListItem", position: 2, name: "دليل المطورين", item: SITE + "/developers/" },
