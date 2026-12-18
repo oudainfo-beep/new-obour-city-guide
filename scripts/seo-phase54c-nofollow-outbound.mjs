@@ -15,6 +15,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const OWN_HOSTS = new Set(["obourguide.com", "www.obourguide.com"]);
+// 18 ديسمبر 2026: رابط الفوتر لدليل الكمبوندات obour.dev يفضل dofollow (طلب صاحب الموقع).
+const FOLLOW_HOSTS = new Set(["obour.dev", "www.obour.dev"]);
 
 function isExternal(href) {
   let url;
@@ -24,7 +26,8 @@ function isExternal(href) {
     return false;
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return false;
-  return !OWN_HOSTS.has(url.hostname.toLowerCase());
+  const h = url.hostname.toLowerCase();
+  return !OWN_HOSTS.has(h) && !FOLLOW_HOSTS.has(h);
 }
 
 const A_OPEN_RE = /<a\b([^>]*)>/gi;
